@@ -1,17 +1,15 @@
 apply plugin: 'com.android.library'
-apply plugin: 'com.github.dcendents.android-maven'
-
-group='com.github.mofneko'
+apply plugin: 'maven-publish'
 
 android {
-    compileSdkVersion 27
+    namespace 'com.alexto9090.emulatordetector'
+    compileSdkVersion 35
 
     defaultConfig {
-        minSdkVersion 14
-        targetSdkVersion 27
+        minSdkVersion 21
+        targetSdkVersion 35
         versionCode 1
         versionName "1.0.0"
-
     }
 
     buildTypes {
@@ -21,10 +19,32 @@ android {
         }
     }
 
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
+    }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+}
 
-    implementation 'com.android.support:appcompat-v7:27.1.1'
+publishing {
+    publications {
+        release(MavenPublication) {
+            afterEvaluate {
+                from components.release
+            }
+            groupId = 'com.github.alexto9090'
+            artifactId = 'EmulatorDetectorAndroid'
+            version = '2.0.2'
+        }
+    }
 }
